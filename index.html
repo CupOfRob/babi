@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Babi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle analog cotton-paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       PAGE 1: SIMPLE, QUIET GREETING ("Hello, Babi.")
+       ========================================================= -->
+  <section id="scene-hello" class="scene scene-hello is-active" aria-label="Greeting">
+    <div class="hello-wrap">
+      <div class="hello-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 24" width="52" height="20">
+          <path d="M4 12 L24 12 M40 12 L60 12" stroke="#BFA9AE" stroke-width="0.9"/>
+          <path d="M32 19 C32 13 32 9 32 4" stroke="#4D5F50" stroke-width="1.1" fill="none"/>
+          <path d="M32 14 C28 12 26 9 28 7 C30 8 31 11 32 14 Z" fill="#637866"/>
+          <path d="M32 12 C36 10 38 7 36 5 C34 6 33 9 32 12 Z" fill="#4D5F50"/>
+          <circle cx="32" cy="4.5" r="2.2" fill="#A64655"/>
+        </svg>
+      </div>
+      <h1 class="hello-title" id="hello-title">Hello, Babi.</h1>
+      <p class="hello-sub" id="hello-sub">I made a little something for you.</p>
+      <button type="button" id="btn-proceed" class="btn-ink">
+        <span>Proceed</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+    <footer class="quiet-footer">
+      <button type="button" id="open-personalize-btn" class="quiet-link">Personalize</button>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: DEDICATED MINIMAL BUTTERFLY CUSTOMIZER
+       ========================================================= -->
+  <section id="scene-butterfly" class="scene scene-butterfly" aria-label="Customize Your Butterfly">
+    <div class="bf-page-shell">
+      <div class="bf-intro">
+        <h2 class="bf-heading">First, make a butterfly.</h2>
+      </div>
+
+      <div class="bf-studio-layout">
+        <!-- Left: Live Butterfly Specimen Card -->
+        <div class="bf-preview-card">
+          <div class="bf-specimen-box" id="bf-preview-host"></div>
+        </div>
+
+        <!-- Right: Clean Minimal Customization Controls -->
+        <div class="bf-controls">
+          <div class="control-row">
+            <span class="mono-note">WING SHAPE</span>
+            <div class="choice-pills" id="bf-shape-options"></div>
+          </div>
+
+          <div class="control-row">
+            <span class="mono-note">WING COLOR</span>
+            <div class="dot-row" id="bf-color-options"></div>
+          </div>
+
+          <div class="control-row">
+            <span class="mono-note">TRIM &amp; VEINS</span>
+            <div class="dot-row" id="bf-accent-options"></div>
+          </div>
+
+          <div class="control-row">
+            <span class="mono-note">PATTERN</span>
+            <div class="choice-pills" id="bf-pattern-options"></div>
+          </div>
+
+          <div class="bf-cta-wrap">
+            <button type="button" id="btn-set-free" class="btn-ink btn-ink-wide">
+              <span>Set it free</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: THE DARK-TO-CANDLELIGHT CUTSCENE & TABLE
+       ========================================================= -->
+  <section id="scene-table" class="scene scene-table" aria-label="Candlelit Birthday Table">
+    <div class="table-viewport">
+      <div class="table-stage-box" id="table-stage-box">
+        <!-- Main Tabletop SVG: Vintage Cake + Recreated IRL Bouquet + Envelope -->
+        <svg
+          id="table-svg"
+          class="table-svg"
+          viewBox="0 0 960 580"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Candlelit table with a pink birthday cake, your blue-wrapped bouquet, and a sealed envelope"
+        ></svg>
+
+        <!-- 3D candlelit scene (Three.js) -->
+        <div id="scene3d-host" class="scene3d-host" aria-hidden="true"></div>
+        <button type="button" id="env3d-prompt" class="env3d-prompt is-hidden">Open letter</button>
+
+        <!-- Dynamic Velvet Darkness & Faint Candlelight Reveal Veil -->
+        <div id="darkness-veil" class="darkness-veil" aria-hidden="true"></div>
+
+        <!-- Flying & Perched Custom Butterfly Overlay -->
+        <div id="cutscene-butterfly-host" class="cutscene-butterfly-host" aria-hidden="true"></div>
+      </div>
+
+      <!-- Quiet Contextual Action Bar below the Table -->
+      <div class="table-prompt-area" id="table-prompt-area">
+        <p class="table-caption" id="table-caption"></p>
+
+        <!-- Appears after reading the letter to let her blow out the 3 candles -->
+        <div id="blow-controls" class="blow-controls is-hidden">
+          <button type="button" id="btn-blow-candles" class="btn-candle-hold">
+            <span class="candle-hold-fill" id="candle-hold-fill"></span>
+            <span class="candle-hold-label" id="candle-hold-label">Hold to blow out your candles</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ENVELOPE LETTER MODAL (YOUR MESSAGE TO HER)
+       ========================================================= -->
+  <div id="letter-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+    <article class="letter-sheet">
+      <div class="letter-frame">
+        <p class="mono-note letter-date" id="letter-date">DECEMBER 25</p>
+        <h2 class="letter-heading" id="letter-heading">For my Babi,</h2>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="letter-signoff" id="letter-signoff">Always yours</p>
+        <div class="letter-actions">
+          <button type="button" id="btn-close-letter" class="btn-ink">
+            <span id="btn-close-letter-label">Blow out your candles</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- =========================================================
+       FINAL HAPPY BIRTHDAY POP-UP (AFTER CANDLES ARE BLOWN OUT)
+       ========================================================= -->
+  <div id="birthday-popup" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="popup-heading">
+    <article class="birthday-card">
+      <div class="birthday-card-inner">
+        <div class="popup-ornament" aria-hidden="true">
+          <svg viewBox="0 0 110 34" width="106" height="32">
+            <path d="M8 17 L40 17 M70 17 L102 17" stroke="#CBB6BB" stroke-width="0.9"/>
+            <!-- Tiny hand-drawn pink lily silhouette -->
+            <g transform="translate(55, 17)">
+              <path d="M0 0 C-4 -4 -5 -10 0 -13 C5 -10 4 -4 0 0 Z" fill="#DF7F96"/>
+              <path d="M0 0 C-4 -4 -5 -10 0 -13 C5 -10 4 -4 0 0 Z" fill="#F2BCC6" transform="rotate(60)"/>
+              <path d="M0 0 C-4 -4 -5 -10 0 -13 C5 -10 4 -4 0 0 Z" fill="#DF7F96" transform="rotate(120)"/>
+              <path d="M0 0 C-4 -4 -5 -10 0 -13 C5 -10 4 -4 0 0 Z" fill="#F2BCC6" transform="rotate(180)"/>
+              <path d="M0 0 C-4 -4 -5 -10 0 -13 C5 -10 4 -4 0 0 Z" fill="#DF7F96" transform="rotate(240)"/>
+              <path d="M0 0 C-4 -4 -5 -10 0 -13 C5 -10 4 -4 0 0 Z" fill="#F2BCC6" transform="rotate(300)"/>
+              <circle cx="0" cy="0" r="2" fill="#B8522E"/>
+            </g>
+          </svg>
+        </div>
+
+        <span class="mono-note popup-eyebrow" id="popup-date">DECEMBER 25</span>
+        <h2 class="popup-heading" id="popup-heading">Happy Birthday, Precious Mika.</h2>
+        <p class="popup-sub" id="popup-subtext"></p>
+        <p class="popup-handwriting" id="popup-signoff">Always yours</p>
+
+        <div class="popup-actions">
+          <button type="button" id="btn-stay-table" class="btn-ink">Stay here</button>
+          <button type="button" id="btn-replay-cutscene" class="btn-outline">Replay</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- =========================================================
+       DISCREET PERSONALIZATION MODAL (FOR EDITING YOUR MESSAGE)
+       ========================================================= -->
+  <div id="personalize-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pers-title">
+    <div class="pers-sheet">
+      <div class="pers-head">
+        <h2 id="pers-title" class="pers-title">Personalize Note</h2>
+        <button type="button" id="close-personalize-btn" class="quiet-link">&times; Close</button>
+      </div>
+      <form id="personalize-form" class="pers-form">
+        <div class="pers-row">
+          <label class="field">
+            <span class="mono-note">YOUR NAME (SIGN-OFF)</span>
+            <input type="text" id="cfg-sender" placeholder="Optional" maxlength="28" />
+          </label>
+          <label class="field">
+            <span class="mono-note">DATE</span>
+            <input type="text" id="cfg-date" placeholder="December 25" maxlength="24" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="mono-note">LETTER INSIDE THE ENVELOPE</span>
+          <textarea id="cfg-letter" rows="4" maxlength="460"></textarea>
+        </label>
+        <label class="field">
+          <span class="mono-note">HAPPY BIRTHDAY POP-UP NOTE</span>
+          <textarea id="cfg-popup" rows="2" maxlength="220"></textarea>
+        </label>
+        <div class="pers-actions">
+          <button type="submit" class="btn-ink">Save</button>
+          <button type="button" id="btn-copy-link" class="btn-outline">Copy Personalized Link</button>
+        </div>
+        <p class="mono-note pers-feedback" id="pers-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gentle pink petal drift overlay after blowing out candles -->
+  <div id="petal-shower" class="petal-shower" aria-hidden="true"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/botanicals.js"></script>
+  <script src="js/irl-bouquet.js"></script>
+  <script src="js/butterfly.js"></script>
+  <script src="js/table-scene.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
